@@ -101,7 +101,7 @@ nav .cta:hover{transform:scale(1.06)}
   -webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
 .floor::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 9px);animation:ripple 3s linear infinite}
 @keyframes ripple{to{background-position:0 18px}}
-.cardstand{position:absolute;left:50%;bottom:22%;width:min(230px,42vw);aspect-ratio:.63;transform:translateX(-50%);perspective:900px;z-index:2}
+.cardstand{position:absolute;left:50%;bottom:22%;width:min(270px,46vw);aspect-ratio:.63;transform:translateX(-50%);perspective:900px;z-index:2}
 .cc{position:absolute;inset:0;border-radius:22px;background:linear-gradient(155deg,#3a3f6e 0%,#14162e 40%,#05060f 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 80px rgba(160,130,255,.6),0 40px 60px -20px rgba(0,0,0,.8);transform-style:preserve-3d;animation:sway 7s ease-in-out infinite;overflow:hidden}
 @keyframes sway{0%,100%{transform:rotateY(-18deg) rotateX(4deg) translateY(0)}50%{transform:rotateY(14deg) rotateX(-2deg) translateY(-14px)}}
@@ -265,19 +265,23 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:
 @media(max-width:760px){.menu{left:5vw;bottom:5vh}.menu a{font-size:14px;line-height:1.8}.menu h4{font-size:14px}.ask{display:none}.tCount{top:12vh;bottom:auto}}
 
 /* the lab banner */
-#lab{background:#000;padding:10vh 0 0;overflow:hidden}
-.labSky{height:22vh;background:radial-gradient(60% 100% at 30% 0%,rgba(200,205,230,.55),transparent 70%),radial-gradient(50% 90% at 75% 10%,rgba(160,170,200,.45),transparent 70%),#0b0c12;filter:blur(6px);margin:0 -5vw}
-.labStrip{position:relative;margin:6vh 4vw 0;min-height:52vh;border-radius:6px;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;padding:6vh 4vw;
-  background:radial-gradient(40% 70% at 78% 40%,rgba(255,80,200,.45),transparent 70%),radial-gradient(30% 50% at 58% 20%,rgba(120,255,120,.28),transparent 70%),radial-gradient(40% 60% at 50% 60%,rgba(255,210,170,.35),transparent 70%),#0a0806}
-.labStrip::before{content:"";position:absolute;inset:0;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48' viewBox='0 0 28 48'%3E%3Cpath d='M14 0l14 8v16l-14 8L0 24V8z M14 32l14 8v16 M14 32L0 40v16' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");background-size:28px 48px}
-.labStrip>*{position:relative}
-.cstar{width:clamp(140px,16vw,240px);filter:drop-shadow(0 0 16px rgba(255,255,255,.5));animation:cs 8s ease-in-out infinite}
-@keyframes cs{50%{transform:rotate(12deg) scale(1.06)}}
-.labT{font-size:clamp(40px,5.4vw,92px);line-height:1}
-.labT a{display:inline-block;transition:transform .4s}
-.labT a:hover{transform:translateX(14px)}
-.labS{color:#fff;font-size:17px;line-height:1.7}
-@media(max-width:860px){.labStrip{grid-template-columns:minmax(0,1fr)}}
+#lab{position:relative;background:#06060a;padding:16vh 0 14vh;overflow:hidden;color:#fff}
+.ctaGlow{position:absolute;left:50%;top:50%;width:90vw;height:70vh;transform:translate(-50%,-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(109,60,255,.28),transparent 70%);pointer-events:none}
+.ctaRow{position:relative;white-space:nowrap;overflow:hidden}
+.ctaIn{display:inline-flex;align-items:center;gap:3vw;will-change:transform}
+.r1 .ctaIn{font-weight:800;font-size:clamp(64px,10vw,180px);letter-spacing:-.05em;line-height:1.05}
+.r1 .o{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55)}
+.r1 i{font-style:normal;font-size:.45em;color:#a78bfa}
+.r2{margin-top:2vh}
+.r2 .ctaIn{font-weight:600;font-size:clamp(20px,2.2vw,36px);letter-spacing:.08em;text-transform:uppercase;color:#c9cdf2}
+.r2 i{font-style:normal;color:#8b5cf6}
+.ctaFoot{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;margin-top:9vh;padding:0 6vw;text-align:center}
+.ctaAv{display:flex;align-items:center;gap:12px;font-size:clamp(16px,1.3vw,20px);color:#d6d9ff}
+.ctaAv b{flex:none;width:10px;height:10px;border-radius:50%;background:#22c55e;animation:live 1.8s infinite}
+.ctaBtn{display:inline-flex;align-items:center;gap:14px;font-size:clamp(18px,1.5vw,22px);font-weight:800;color:#0a0f00;background:var(--lime);padding:20px 34px;border-radius:99px;transition:transform .35s,box-shadow .35s}
+.ctaBtn span{transition:transform .35s}
+.ctaBtn:hover{transform:translateY(-4px);box-shadow:0 20px 50px -12px rgba(200,255,61,.7)}.ctaBtn:hover span{transform:translateX(6px)}
+@media(max-width:760px){#lab{padding:12vh 0 10vh}.ctaAv{font-size:14px;text-align:left}.r1 .o{-webkit-text-stroke:1.5px rgba(255,255,255,.55)}}
 
 /* ===== media upgrades ===== */
 .gc .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -341,7 +345,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:
 @media(max-width:760px){.aiF{width:82vw}.aiEnd{width:80vw}}
 
 /* photo card */
-.cc.photo{background-size:cover;background-position:center 30%}
+.cc.photo{background-size:cover;background-position:center 20%}
 .cc.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,4,20,.85) 0%,rgba(5,4,20,0) 45%)}
 .cc.photo .nm{z-index:2}
 
@@ -399,7 +403,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:
 #cvModal button{position:fixed;top:20px;right:24px;font-size:18px;font-weight:700;padding:12px 18px;border-radius:99px;border:0;background:#fff;color:#000;cursor:pointer}
 
 /* ===== WebGL reel ===== */
-#reel{position:relative;height:1100vh;background:#05060f}
+#reel{position:relative;height:960vh;background:#05060f}
 #reelStage{position:fixed;inset:0;z-index:1}
 #reelStage canvas{display:block;width:100%!important;height:100%!important}
 .rOv{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:none;color:#fff}
@@ -413,6 +417,185 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:
 section.scene,footer{position:relative;z-index:6}
 nav{z-index:50}
 
+
+/* ===== INTRO (cloud fly-through) ===== */
+#intro{position:relative;height:380vh;z-index:20}
+.inPin{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:none}
+#introStage{position:absolute;inset:0}
+#introStage canvas{display:block;width:100%!important;height:100%!important}
+.inVig{position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 50%,transparent 55%,rgba(3,4,16,.55) 100%)}
+.inA{position:absolute;left:6vw;top:50%;translate:0 -50%;width:min(620px,46vw);color:#fff;will-change:transform,opacity;transform-origin:left center}
+.inA:before{content:"";position:absolute;inset:-12vh -10vw -12vh -12vw;background:radial-gradient(50% 50% at 40% 50%,rgba(4,4,20,.62),transparent 72%);z-index:-1;pointer-events:none}
+.inEye{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#d9dcff;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);opacity:0;animation:hIn .9s .3s forwards}
+.inEye b{width:8px;height:8px;border-radius:50%;background:#8b5cf6;box-shadow:0 0 12px #8b5cf6}
+.inTitle{margin-top:24px;font-weight:800;font-size:clamp(54px,6.8vw,124px);line-height:.95;letter-spacing:-.05em;text-shadow:0 10px 60px rgba(10,6,50,.7)}
+.inTitle .chev{font-style:normal;font-weight:300;color:#a78bfa}
+.inTitle .ln{display:block;overflow:hidden;padding-bottom:.1em}
+.inTitle .ln>span{display:block;transform:translateY(110%);animation:lnUp 1.3s cubic-bezier(.2,.85,.2,1) forwards}
+.inTitle .ln:nth-child(1)>span{animation-delay:.5s}.inTitle .ln:nth-child(2)>span{animation-delay:.68s}
+.inTitle em,.inB em{font-weight:400;letter-spacing:-.02em;padding-right:.08em;background:linear-gradient(100deg,#c4b5ff 0%,#ff8fd1 45%,#8fe3ff 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:emShift 6s ease-in-out infinite alternate}
+.inSub{margin-top:22px;max-width:460px;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:#d0d3f5;opacity:0;animation:hIn .9s 1.2s forwards}
+.inCards{position:absolute;right:5vw;top:50%;translate:0 -50%;display:flex;gap:14px;pointer-events:auto;will-change:transform,opacity}
+.inCard{position:relative;width:min(11vw,170px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);opacity:0;animation:chipIn 1s cubic-bezier(.2,.9,.25,1.2) forwards;transition:transform .4s}
+.inCard:nth-child(1){animation-delay:1.3s}.inCard:nth-child(2){animation-delay:1.45s;translate:0 26px}.inCard:nth-child(3){animation-delay:1.6s}
+.inCard:hover{transform:translateY(-8px)}
+.inCard img{width:100%;height:100%;object-fit:cover}
+.inCard span{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(5,5,20,.85))}
+.inCard small{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#c4b5ff;margin-bottom:2px}
+.inB{position:absolute;inset:0;background:radial-gradient(46% 26% at 50% 50%,rgba(6,6,28,.5),transparent 75%);display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;padding:0 6vw}
+.inB h2{font-weight:800;font-size:clamp(40px,5.6vw,96px);line-height:1;letter-spacing:-.045em;color:#fff;text-shadow:0 10px 60px rgba(20,10,80,.6)}
+.inCue{position:absolute;left:50%;bottom:4vh;width:118px;height:118px;margin-left:-59px;color:#fff;pointer-events:auto}
+.inCueIn{position:absolute;inset:0;display:block;opacity:0;animation:hIn 1s 1.7s forwards}
+.inCueIn svg{position:absolute;inset:0;width:100%;height:100%;animation:hsSpin 16s linear infinite;overflow:visible}
+.inCueIn text{font-family:var(--sans);font-size:14.5px;font-weight:700;fill:#fff}
+.inCueIn:before{content:"";position:absolute;inset:26px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px)}
+.inCue .mouse{position:absolute;left:50%;top:50%;width:22px;height:34px;margin:-17px 0 0 -11px;border:2px solid #fff;border-radius:14px}
+.inCue .mouse i{position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s ease-in-out infinite}
+@keyframes hsSpin{to{transform:rotate(360deg)}}
+#reel{margin-top:-100vh}
+#rIntro:not(.go) *{animation-play-state:paused!important}
+body:not(.lit) nav{opacity:0;pointer-events:none}nav{transition:opacity 1s ease .2s,background .6s,color .6s}
+#intro .inPin:not(.open) .inA *,#intro .inPin:not(.open) .inVis,#intro .inPin:not(.open) .inVis *,#intro .inPin:not(.open) .inCue *{animation-play-state:paused!important}
+@media(max-width:760px){.inB h2{font-size:clamp(30px,8.6vw,40px)}.inA{left:6vw;right:6vw;width:auto;top:46%}.inEye{font-size:11px}.inTitle{font-size:clamp(46px,13vw,64px)}.inSub{font-size:15px}.inCards{display:none}.inCue{width:100px;height:100px;margin-left:-50px;bottom:4vh}.inCueIn:before{inset:22px}}
+
+/* ===== GLOBE ===== */
+#globe{position:relative;z-index:6;height:440vh;margin-top:-100vh;background:transparent}
+.gBg{position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 50%,#1a1550 0%,#05060f 70%);opacity:0}
+#globe .gPin{opacity:0}
+.gPin{position:sticky;top:0;height:100vh;overflow:hidden}
+#globeStage{position:absolute;inset:0}
+#globeStage canvas{display:block;width:100%!important;height:100%!important}
+.gTxt{position:absolute;left:6vw;top:50%;translate:0 -50%;width:min(500px,35vw);color:#fff;will-change:transform,opacity}
+.gEye{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#d9dcff;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.gEye b{width:8px;height:8px;border-radius:50%;background:#8b5cf6;box-shadow:0 0 12px #8b5cf6}
+.gTxt h2{margin-top:22px;font-weight:800;font-size:clamp(38px,4.2vw,72px);line-height:1;letter-spacing:-.045em}
+.gTxt h2 em{font-weight:400;letter-spacing:-.02em;padding-right:.08em;background:linear-gradient(100deg,#c4b5ff 0%,#ff8fd1 45%,#8fe3ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gP{margin-top:20px;font-size:clamp(15px,1.1vw,17px);line-height:1.65;color:#c9cdf2}
+.gCards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.gStats{display:flex;margin-top:24px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+.gStats div{flex:1}.gStats div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.12);margin-left:18px}
+.gStats b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}
+.gStats span{display:block;margin-top:4px;font-size:11.5px;line-height:1.35;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#bfc3ff}
+.gCard{padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);opacity:.4;transform:translateX(0);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.gCard.on{opacity:1;background:linear-gradient(140deg,rgba(139,92,246,.28),rgba(255,255,255,.06));border-color:rgba(196,181,255,.45);transform:translateY(-4px);box-shadow:0 20px 50px -20px rgba(109,60,255,.6)}
+.gCard small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bfc3ff}
+.gCard strong{display:block;margin-top:4px;font-size:24px;font-weight:800;letter-spacing:-.03em}
+.gCard span{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:#d6d9ff}
+.gLab{position:absolute;left:0;top:0;margin:-46px 0 0 14px;white-space:nowrap;font-size:14px;font-weight:700;color:#0b0b10;background:#fff;padding:8px 14px;border-radius:99px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px}
+.gLab i{width:8px;height:8px;border-radius:50%;background:#8b5cf6}
+.gVeil{position:absolute;inset:0;background:#06060a;opacity:0;pointer-events:none}
+@media(max-width:760px){
+  .gTxt{left:6vw;right:6vw;width:auto;top:auto;bottom:4vh;translate:none}
+  .gP{font-size:13px;line-height:1.5;margin-top:10px}.gStats{display:none}
+  .gEye{font-size:11px;padding:7px 12px}
+  .gTxt h2{margin-top:12px;font-size:clamp(26px,7.4vw,34px)}
+  .gCards{margin-top:16px;gap:8px;grid-template-columns:1fr 1fr}
+  .gCard{padding:11px 12px;border-radius:14px}.gCard.on{transform:none}
+  .gCard small{font-size:10px}.gCard strong{font-size:18px}.gCard span{font-size:11px;line-height:1.35}
+  .gLab{font-size:11px;padding:6px 10px;margin:-36px 0 0 10px}
+}
+
+/* ===== HERO (editorial) ===== */
+.hAura{position:absolute;right:-10vw;top:-10vh;width:75vw;height:120vh;pointer-events:none;
+  background:radial-gradient(40% 38% at 55% 45%,rgba(139,92,246,.55),transparent 70%),radial-gradient(30% 30% at 70% 70%,rgba(255,95,191,.28),transparent 70%),radial-gradient(28% 26% at 40% 25%,rgba(95,214,255,.22),transparent 70%);
+  filter:blur(20px);animation:aura 12s ease-in-out infinite alternate}
+@keyframes aura{to{transform:translate(-4vw,3vh) scale(1.08) rotate(6deg)}}
+.hGrid{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:3vw;padding:96px 6vw 150px}
+.hEye{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#d9dcff;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+.hEye b{width:8px;height:8px;border-radius:50%;background:#8b5cf6;box-shadow:0 0 12px #8b5cf6}
+.hTitle{margin-top:26px;font-weight:800;font-size:clamp(40px,4.7vw,82px);line-height:1;letter-spacing:-.045em;color:#fff}
+.hTitle .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hTitle .ln>span{display:block;transform:translateY(110%);animation:lnUp 1.1s cubic-bezier(.2,.85,.2,1) forwards}
+.hTitle .ln:nth-child(1)>span{animation-delay:.35s}.hTitle .ln:nth-child(2)>span{animation-delay:.5s}.hTitle .ln:nth-child(3)>span{animation-delay:.65s}
+@keyframes lnUp{to{transform:none}}
+.hTitle em{font-weight:400;letter-spacing:-.02em;padding-right:.08em;background:linear-gradient(100deg,#c4b5ff 0%,#ff8fd1 45%,#8fe3ff 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:emShift 6s ease-in-out infinite alternate}
+@keyframes emShift{to{background-position:100% 0}}
+.hSub{margin-top:26px;max-width:520px;font-size:clamp(16px,1.2vw,19px);line-height:1.65;color:#c9cdf2}
+.hBtns{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.hBtns .btn{font-size:16px;padding:16px 26px}
+.hIn{opacity:0;transform:translateY(24px);animation:hIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hEye.hIn{animation-delay:.15s}.hSub.hIn{animation-delay:.95s}.hBtns.hIn{animation-delay:1.15s}
+@keyframes hIn{to{opacity:1;transform:none}}
+.hVis{position:relative;height:100%;display:flex;align-items:center;justify-content:center;perspective:1200px}
+.hCard{position:relative;width:min(22vw,380px);aspect-ratio:4/5;border-radius:28px;transform-style:preserve-3d;will-change:transform;
+  box-shadow:0 50px 120px -30px rgba(80,40,200,.65),0 0 0 1px rgba(255,255,255,.14);opacity:0;animation:cardIn 1.4s .45s cubic-bezier(.2,.85,.2,1) forwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(60px) rotateX(18deg) scale(.92)}to{opacity:1;transform:none}}
+.hImg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;clip-path:inset(100% 0 0 0);animation:clipUp 1.3s .55s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes clipUp{to{clip-path:inset(0 0 0 0)}}
+.hImg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.25);animation:imgZoom 2.2s .55s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes imgZoom{to{transform:scale(1.03)}}
+.hShine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden}
+.hShine:after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:shine 6s 2.4s ease-in-out infinite}
+@keyframes shine{0%{left:-60%}30%,100%{left:130%}}
+.hTag{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:#0b0b10;background:#fff;padding:11px 18px;border-radius:99px;box-shadow:0 16px 40px -10px rgba(0,0,0,.5)}
+.hTag b{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:live 1.8s infinite}
+@keyframes live{to{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
+.chip{position:absolute;z-index:3;min-width:168px;padding:15px 17px;border-radius:18px;color:#fff;background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 20px 50px -15px rgba(0,0,0,.55);opacity:0;animation:chipIn .9s cubic-bezier(.2,.9,.25,1.25) forwards}
+.chip small{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#bfc3ff}
+.chip strong{display:block;margin-top:4px;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.chip span{display:block;margin-top:4px;font-size:13px;color:#d6d9ff}
+.chip strong{font-size:20px}
+.chip.c1{left:-1vw;top:18%;animation-delay:1.5s}.chip.c2{right:-2vw;top:42%;animation-delay:1.7s}.chip.c3{left:0;bottom:22%;animation-delay:1.9s}
+@keyframes chipIn{from{opacity:0;transform:translateY(30px) scale(.85)}to{opacity:1;transform:none}}
+.hScroll{position:absolute;left:50%;bottom:78px;display:flex;align-items:center;gap:14px;pointer-events:auto;color:#fff;opacity:0;transform:translateX(-50%);animation:cueIn .9s 2.2s forwards,cueBob 2.4s 3.1s ease-in-out infinite}
+@keyframes cueIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes cueBob{0%,100%{opacity:1;transform:translateX(-50%)}50%{opacity:1;transform:translateX(-50%) translateY(-8px)}}
+.hScroll .mouse{position:relative;width:30px;height:48px;border:2.5px solid #fff;border-radius:18px;flex:none}
+.hScroll .mouse i{position:absolute;left:50%;top:8px;width:5px;height:10px;margin-left:-2.5px;border-radius:3px;background:#fff;animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+.hScroll .lbl{font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.25}
+.hScroll .lbl small{font-size:12px;font-weight:500;letter-spacing:.08em;color:#bfc3ff}
+.hMarq{position:absolute;left:0;right:0;bottom:0;height:56px;overflow:hidden;border-top:1px solid rgba(255,255,255,.1);background:rgba(10,10,30,.35);backdrop-filter:blur(8px);display:flex;align-items:center}
+.hMarqIn{display:flex;white-space:nowrap;animation:marq 38s linear infinite}
+.hMarqIn span{font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#d6d9ff;padding:0 26px;position:relative}
+.hMarqIn span:after{content:"✦";position:absolute;right:-6px;color:#8b5cf6}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(max-width:760px){
+  .hGrid{grid-template-columns:minmax(0,1fr);align-content:center;gap:30px;padding:84px 6vw 130px}
+  .hVis{height:auto}.hFun{display:none}
+  .hCard{width:42vw;border-radius:22px}
+  .hTag{font-size:11px;padding:8px 12px;bottom:-14px}
+  .chip{min-width:0;width:23vw;padding:9px 10px;border-radius:12px}
+  .chip strong{font-size:13px;line-height:1.15}.chip.c2{display:none}
+  .chip span{display:none}.chip small{font-size:9px;letter-spacing:.06em}
+  .chip.c1{left:0;top:14%}.chip.c3{left:auto;right:0;bottom:30%}
+  .hEye{font-size:12px;padding:7px 12px}
+  .hTitle{margin-top:16px;font-size:clamp(34px,9.6vw,46px)}
+  .hSub{display:none}
+  .hBtns{margin-top:22px}.hBtns .btn{font-size:15px;padding:14px 20px}
+  .hScroll{bottom:66px;gap:10px}.hScroll .mouse{width:24px;height:38px}.hScroll .lbl{font-size:14px}
+  .hMarq{height:46px}.hMarqIn span{font-size:12px;padding:0 18px}
+}
+
+/* hero growth-engine panel */
+.hFun{perspective:1400px}
+.fPanel{position:relative;width:min(34vw,520px);padding:24px 26px 22px;border-radius:26px;color:#fff;background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 50px 120px -30px rgba(70,40,200,.6);opacity:0;animation:cardIn 1.4s .45s cubic-bezier(.2,.85,.2,1) forwards;will-change:transform}
+.fHead{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700}
+.fHead span{display:flex;align-items:center;gap:10px}.fHead b{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:live 1.8s infinite}
+.fHead small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bfc3ff;padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.18)}
+.fIn{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.fIn span{font-size:12px;font-weight:600;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#e3e5ff}
+.fBody{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:18px;height:clamp(220px,36vh,330px)}
+.fViz{position:relative;height:100%;min-height:0}
+.fViz canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fStages{display:grid;grid-template-rows:repeat(4,1fr);min-height:0}
+.fStages div{display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.08)}
+.fStages div:first-child{border-top:0}
+.fStages b{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.fStages b i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.fStages span{font-size:12.5px;color:#c4c8f0;margin:3px 0 0 17px}
+.fFoot{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#c9cdf2}
+/* photo block inside the cloud intro */
+.inVis{position:absolute;right:3vw;top:0;bottom:0;width:46vw;height:auto;pointer-events:auto}
+.inVis .hCard{width:min(23vw,380px)}
+.inVis .chip.c1{left:0;top:13%}.inVis .chip.c2{right:0;top:44%}.inVis .chip.c3{left:0;bottom:15%}
+@media(max-width:760px){
+  .fPanel{width:100%;padding:16px;border-radius:20px}.fBody{height:190px;gap:10px}.fStages b{font-size:14px}.fStages span{font-size:10.5px}.fIn span{font-size:10.5px;padding:5px 8px}.fFoot{font-size:11.5px}
+  .inVis{right:0;left:0;top:76px;bottom:auto;height:44vh;width:auto}
+  .inVis .hCard{width:40vw}
+  .inA{top:auto!important;bottom:15vh;translate:none!important}
+  .inSub{display:none}
+}
 /* ===== BEYOND (WebGL slab) ===== */
 #beyond{position:relative;height:620vh;z-index:6}
 .byPin{position:sticky;top:0;height:100vh;overflow:hidden}
@@ -440,18 +623,69 @@ nav{z-index:50}
 
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#9aa0c8"/><stop offset=".5" stop-color="#fff"/><stop offset=".7" stop-color="#6c7299"/><stop offset="1" stop-color="#fff"/></linearGradient></defs></svg>
 
+<!-- ============ INTRO : night-cloud fly-through ============ -->
+<section id="intro">
+  <div class="inPin">
+    <div id="introStage"></div>
+    <div class="inVig"></div>
+    <div id="inA" class="inA">
+      <div class="inEye"><b></b>Priyal Kala · Portfolio</div>
+      <h1 class="inTitle"><span class="ln"><span>Step <i class="chev">›</i> into</span></span><span class="ln"><span><em>my world.</em></span></span></h1>
+      <p class="inSub">Growth marketing and creative design for brands that want results they can measure and work people remember.</p>
+    </div>
+      <div id="inCards" class="hVis inVis">
+        <div class="hCard" id="hCard">
+          <div class="hImg"><img src="assets/hero_photo_grade.jpg" alt="Priyal Kala at work"></div>
+          <div class="hShine"></div>
+          <div class="hTag"><b></b>Available · Paris · India · Remote</div>
+        </div>
+        <div class="chip c1" data-d="40"><small>Creative</small><strong>Design &amp; Brand Films</strong><span>Campaign visuals · Video · Social</span></div>
+        <div class="chip c2" data-d="25"><small>Performance</small><strong>Meta &amp; Google Ads</strong><span>Funnels · CRO · Analytics</span></div>
+        <div class="chip c3" data-d="55"><small>Growth</small><strong>Funnels &amp; Community</strong><span>Strategy · Events · Partnerships</span></div>
+      </div>
+    <div id="inB" class="inB"><h2>Where <em>data</em> meets <em>design.</em></h2></div>
+    <a id="inCue" class="inCue" href="#reel" aria-label="Scroll to enter"><span class="inCueIn">
+      <svg viewBox="0 0 200 200"><defs><path id="inC" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#inC" textLength="462">SCROLL TO ENTER ✦ SCROLL TO ENTER ✦</textPath></text></svg>
+      <span class="mouse"><i></i></span></span></a>
+  </div>
+</section>
+
 <!-- ============ REEL : WebGL scenes (intro, glass torus, work helix, lab) ============ -->
 <section id="reel">
   <div id="reelStage"></div>
   <div class="rOv" id="rIntro">
-    <div class="introFoot mono"><div><b class="dotf glow">Priyal Kala</b>Growth Marketer &amp; Creative Designer</div><div class="sc"><i></i>Scroll to explore</div></div>
-  </div>
-  <div class="rOv" id="rExp">
-    <div class="expWrap">
-      <h1 class="xTitle glow"><span class="dotf">Creative</span><span class="dotf flick">Marketing</span><span class="dotf">Experiences</span></h1>
-      <div class="xSide mono"><b>Paris · India · Remote</b><p>Growth marketer and creative designer with 3+ years of experience across France and India.</p><p>I drive growth through performance marketing: paid campaigns, funnel optimisation and data-led decisions that turn spend into leads and revenue. Then I build the creative that powers it: campaign visuals, video, brand systems and websites.</p></div>
+    <div class="hAura"></div>
+    <div class="hGrid">
+      <div class="hText">
+        <div class="hEye hIn"><b></b>Priyal Kala · Growth Marketer &amp; Creative Designer</div>
+        <h1 class="hTitle"><span class="ln"><span>Growth marketing</span></span><span class="ln"><span>that <em>performs.</em></span></span><span class="ln"><span>Creative that <em>sells.</em></span></span></h1>
+        <p class="hSub hIn">Paid campaigns, funnels and analytics that turn spend into revenue, plus the design and video that make people stop scrolling. 3+ years across France and India.</p>
+        <div class="hBtns hIn"><a class="btn" href="#w">View my work</a><a class="btn g" href="assets/Priyal_Kala_CV.pdf" download="Priyal_Kala_CV.pdf">Download CV</a></div>
+      </div>
+      <div class="hVis hFun">
+        <div class="fPanel" id="fPanel">
+          <div class="fHead"><span><b></b>Growth engine</span><small>Live</small></div>
+          <div class="fIn"><span>Meta Ads</span><span>Google Ads</span><span>Social</span><span>Email</span><span>SEO</span></div>
+          <div class="fBody">
+            <div class="fViz"><canvas id="fBands"></canvas><canvas id="fCanvas"></canvas></div>
+            <div class="fStages">
+              <div style="--c:#a78bfa"><b><i></i>Reach</b><span>Paid social · Search</span></div>
+              <div style="--c:#818cf8"><b><i></i>Engage</b><span>Creative · Video</span></div>
+              <div style="--c:#60c8ff"><b><i></i>Convert</b><span>Landing pages · CRO</span></div>
+              <div style="--c:#c8ff3d"><b><i></i>Grow</b><span>Retention · Community</span></div>
+            </div>
+          </div>
+          <div class="fFoot">Every stage measured. Every euro accountable.</div>
+        </div>
+      </div>
     </div>
+    <a class="hScroll" href="#w"><span class="mouse"><i></i></span><span class="lbl">Scroll down<br><small>to explore my work</small></span></a>
+    <div class="hMarq"><div class="hMarqIn">
+      <span>Performance Marketing</span><span>Paid Social</span><span>Google Ads</span><span>Funnels &amp; CRO</span><span>Analytics</span><span>Brand Films</span><span>Graphic Design</span><span>Video Editing</span><span>Web Design</span><span>Community Growth</span>
+      <span>Performance Marketing</span><span>Paid Social</span><span>Google Ads</span><span>Funnels &amp; CRO</span><span>Analytics</span><span>Brand Films</span><span>Graphic Design</span><span>Video Editing</span><span>Web Design</span><span>Community Growth</span>
+    </div></div>
   </div>
+  <div class="rOv" id="rExp"></div>
   <div class="rOv" id="rWork">
     <div class="menu">
       <h4>What are you looking for?</h4>
@@ -465,6 +699,27 @@ nav{z-index:50}
     <div class="tCount dotf glow" id="rCount">01/07</div>
   </div>
   <div class="rOv" id="rLab"><div class="labCap mono">// Scroll into the lab</div></div>
+</section>
+
+<!-- ============ GLOBE : where I've worked ============ -->
+<section id="globe">
+  <div class="gPin">
+    <div class="gBg" id="gBg"></div>
+    <div id="globeStage"></div>
+    <div id="gTxt" class="gTxt">
+      <div class="gEye"><b></b>Where I've worked</div>
+      <h2>Two countries.<br><em>One growth mindset.</em></h2>
+      <p class="gP">International growth and performance marketing across India and France: 360° campaigns across social, email and web, funnels and CRO, and 360+ multi-format creatives in Adobe CC and Figma. Backed by a Master in International Business &amp; Negotiation from IÉSEG, Paris.</p>
+      <div class="gCards">
+        <div id="gIn" class="gCard"><small>01 · India</small><strong>Indore</strong><span>Friendzo.in · HDFC Bank</span></div>
+        <div id="gFr" class="gCard"><small>02 · France</small><strong>Paris</strong><span>Parties of Paris · ELEC SBE · Dimensions France</span></div>
+      </div>
+      <div class="gStats"><div><b>+30%</b><span>Qualified inbound leads</span></div><div><b>25%</b><span>Conversion uplift</span></div><div><b>90%</b><span>Event attendance</span></div></div>
+    </div>
+    <div id="gLabIn" class="gLab"><i></i>Indore, India</div>
+    <div id="gLabFr" class="gLab"><i></i>Paris, France</div>
+    <div id="gVeil" class="gVeil"></div>
+  </div>
 </section>
 
 <!-- ============ W : WORK IN MOTION ============ -->
@@ -484,7 +739,7 @@ nav{z-index:50}
   <div class="row r2">
     <figure class="tile poster"><img src="assets/poster.jpg" alt="Editorial collage poster"><figcaption><div><b>Be so good</b><span>Editorial collage · Design</span></div><em>05</em></figcaption></figure>
     <figure class="tile v"><video data-v="resi" poster="assets/p_resi.jpg" muted loop playsinline></video><span class="live"><i></i>REEL</span><figcaption><div><b>Residate</b><span>Hospitality content</span></div><em>06</em></figcaption></figure>
-    <figure class="tile"><img src="assets/me.jpg" alt="Priyal Kala" style="object-position:50% 88%"><figcaption><div><b>Priyal Kala</b><span>Growth marketer &amp; creative designer</span></div><em>07</em></figcaption></figure>
+    <figure class="tile"><video data-v="energy" poster="assets/p_energy.jpg" muted loop playsinline style="object-position:50% 30%"></video><span class="live"><i></i>AD</span><figcaption><div><b>ELEC SBE · Power on</b><span>Brand ad · Motion design</span></div><em>07</em></figcaption></figure>
   </div>
 </section>
 
@@ -506,7 +761,7 @@ nav{z-index:50}
   <div class="halo"></div>
   <div class="floor"></div>
   <div class="reflect"></div>
-  <div class="cardstand"><div class="cc photo" style="background-image:url(assets/me.jpg)"><div class="nm">Priyal Kala<small>Growth Marketer &amp; Creative Designer</small></div></div></div>
+  <div class="cardstand"><div class="cc photo" style="background-image:url(assets/portrait.jpg)"><div class="nm">Priyal Kala<small>Growth Marketer &amp; Creative Designer</small></div></div></div>
   <h2 class="cHead rv">Strategy and creative,<br><em>under one roof.</em></h2>
   <p class="cSub rv">Results-driven growth marketing, backed by in-house graphic design, video editing and web design.</p>
   <div class="cLeft rv">Master in International Business &amp; Negotiation, IÉSEG, Paris, France · Completed</div>
@@ -592,14 +847,12 @@ nav{z-index:50}
 
 <!-- ============ LAB BANNER ============ -->
 <section class="scene" id="lab">
-  <div class="labSky"></div>
-  <div class="labStrip">
-    <svg class="cstar" viewBox="0 0 200 200"><g fill="none" stroke="url(#chrome)">
-      <path d="M100 4 C106 76 124 94 196 100 C124 106 106 124 100 196 C94 124 76 106 4 100 C76 94 94 76 100 4Z" stroke-width="7"/>
-      <path d="M100 30 C104 82 118 96 170 100 C118 104 104 118 100 170 C96 118 82 104 30 100 C82 96 96 82 100 30Z" stroke-width="3" opacity=".8"/>
-      <path d="M100 54 C102 88 112 98 146 100 C112 102 102 112 100 146 C98 112 88 102 54 100 C88 98 98 88 100 54Z" stroke-width="2" opacity=".6"/></g></svg>
-    <div class="labT glow"><a class="dotf" href="#f">// Let's talk →</a></div>
-    <p class="labS mono">Available for growth marketing and creative design roles in Paris, across France, in India and remote.</p>
+  <div class="ctaGlow"></div>
+  <div class="ctaRow r1"><div class="ctaIn" data-dir="-1"><span>Let's work together</span><i>✦</i><span class="o">Let's work together</span><i>✦</i><span>Let's work together</span><i>✦</i><span class="o">Let's work together</span><i>✦</i></div></div>
+  <div class="ctaRow r2"><div class="ctaIn" data-dir="1"><span>Growth marketing</span><i>✦</i><span>Performance ads</span><i>✦</i><span>Creative design</span><i>✦</i><span>Brand films</span><i>✦</i><span>Growth marketing</span><i>✦</i><span>Performance ads</span><i>✦</i><span>Creative design</span><i>✦</i><span>Brand films</span><i>✦</i></div></div>
+  <div class="ctaFoot">
+    <p class="ctaAv"><b></b>Available for roles in Paris, across France, in India and remote</p>
+    <a class="ctaBtn" href="#f">Start a conversation <span>→</span></a>
   </div>
 </section>
 
@@ -670,7 +923,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
 </script>
 <script>
 window.REEL_CFG={vurl:k=>window.vurl(k),cards:[
- {title:"Hello,|I'm Priyal",kicker:"Growth Marketer & Creative Designer",img:"assets/me.jpg",o:"v",ma:.5625},
+ {title:"Hello,|I'm Priyal",kicker:"Growth Marketer & Creative Designer",img:"assets/me.jpg",o:"v",ma:.5625,ty:.2},
  {title:"ON AIR|Fitness",kicker:"Brand film · Launch campaign",vid:"onair",o:"h",ma:1.7778},
  {title:"Parties|of Paris",kicker:"Founder · 10+ events · 300+ community",vid:"pop",o:"v",ma:.5625},
  {title:"ELEC SBE",kicker:"B2B · 360+ creatives · +35% visibility",vid:"elec",o:"v",ma:.7068},
@@ -679,7 +932,78 @@ window.REEL_CFG={vurl:k=>window.vurl(k),cards:[
  {title:"Be so|good",kicker:"Editorial collage · Design",img:"assets/poster.jpg",o:"v",ma:.7076}
 ]};
 </script>
+<script>setTimeout(()=>document.body.classList.add('lit'),4000)</script>
+<script src="assets/intro.js"></script>
 <script src="assets/reel.js"></script>
+<script src="assets/globe.js"></script>
 <script src="assets/beyond.js"></script>
+
+<script>
+(()=>{
+ /* intro photo card: 3D tilt + floating chips */
+ const card=document.getElementById('hCard'),chips=card?[...card.parentElement.querySelectorAll('.chip')]:[];
+ let tx=0,ty=0,cx=0,cy=0,ready=false;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+ const pin=document.querySelector('#intro .inPin');const arm=()=>{if(pin&&!pin.classList.contains('open')){requestAnimationFrame(arm);return}setTimeout(()=>{ready=true;if(card){card.style.animation='none';card.style.opacity=1}chips.forEach(c=>{c.style.animation='none';c.style.opacity=1})},3000)};arm();
+ /* hero: start its entrance when the intro hands over */
+ let gone=false;const panel=document.getElementById('fPanel');
+ window.heroGo=()=>{if(gone)return;gone=true;document.getElementById('rIntro').classList.add('go');
+  setTimeout(()=>{if(panel){panel.style.animation='none';panel.style.opacity=1}},2000)};
+ const it=document.getElementById('intro');const chk=()=>{if(!it||it.getBoundingClientRect().bottom<innerHeight*.6)window.heroGo();else if(!gone)requestAnimationFrame(chk)};chk();
+ (function f(){cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;
+  if(ready&&card){card.style.transform=`rotateY(${cx*14}deg) rotateX(${-cy*12}deg)`;
+   chips.forEach((c,i)=>{const d=+c.dataset.d;c.style.transform=`translate(${cx*d}px,${cy*d+Math.sin(performance.now()/900+i*2)*6}px)`})}
+  requestAnimationFrame(f)})();
+ /* growth-engine funnel */
+ const bc=document.getElementById('fBands'),pc=document.getElementById('fCanvas');if(!bc||!pc)return;
+ const bx=bc.getContext('2d'),px=pc.getContext('2d');let W=0,H=0,dpr=1;
+ const COL=[[167,139,250],[129,140,248],[96,200,255],[200,255,61]];
+ const GAP=10, TOPW=.94, BOTW=.2;                                    // funnel width as a fraction of the canvas
+ const wAt=y=>W*(TOPW+(BOTW-TOPW)*(y/H));                            // full width at height y (continuous)
+ const fit=()=>{dpr=Math.min(devicePixelRatio,2);W=pc.clientWidth;H=pc.clientHeight;[bc,pc].forEach(c=>{c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)})};
+ new ResizeObserver(fit).observe(pc);fit();
+ const band=(ctx,i)=>{const bh=H/4,y0=i*bh+(i?GAP/2:0),y1=(i+1)*bh-(i<3?GAP/2:0),c=W/2,a=wAt(y0)/2,b=wAt(y1)/2,r=8;
+  ctx.beginPath();ctx.moveTo(c-a+r,y0);ctx.lineTo(c+a-r,y0);ctx.quadraticCurveTo(c+a,y0,c+a-1.5,y0+r);ctx.lineTo(c+b+.5,y1-r);ctx.quadraticCurveTo(c+b,y1,c+b-r,y1);
+  ctx.lineTo(c-b+r,y1);ctx.quadraticCurveTo(c-b,y1,c-b-.5,y1-r);ctx.lineTo(c-a+1.5,y0+r);ctx.quadraticCurveTo(c-a,y0,c-a+r,y0);ctx.closePath();return[y0,y1,a,b]};
+ const P=[];
+ const spawn=()=>{const lane=Math.random()*2-1;P.push({lane,y:-2,v:.55+Math.random()*.55,leave:Math.random(),stage:Math.floor(Math.random()*3)+1,out:0,a:1,s:.7+Math.random()*1.1,w:Math.random()*6.28})};
+ const leaveP=[.45,.32,.22];
+ (function loop(now){requestAnimationFrame(loop);if(!W||!H||pc.getBoundingClientRect().bottom<0)return;const t=now/1000;
+  // bands
+  bx.setTransform(dpr,0,0,dpr,0,0);bx.clearRect(0,0,W,H);
+  for(let i=0;i<4;i++){const [y0,y1,a,b]=band(bx,i),[r,g,bb]=COL[i];
+   const lg=bx.createLinearGradient(0,y0,0,y1);lg.addColorStop(0,`rgba(${r},${g},${bb},${i==3?.34:.26})`);lg.addColorStop(1,`rgba(${r},${g},${bb},.08)`);bx.fillStyle=lg;bx.fill();
+   bx.save();bx.clip();
+   const rg=bx.createRadialGradient(W/2,y0,0,W/2,y0,a*1.1);rg.addColorStop(0,`rgba(${r},${g},${bb},.35)`);rg.addColorStop(1,`rgba(${r},${g},${bb},0)`);bx.fillStyle=rg;bx.fillRect(0,y0,W,y1-y0);
+   const sw=((t*.22+i*.17)%1.6)-.3,sx=W/2-a+sw*2*a,sg=bx.createLinearGradient(sx-60,y0,sx+60,y1);
+   sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.10)');sg.addColorStop(1,'rgba(255,255,255,0)');bx.fillStyle=sg;bx.fillRect(0,y0,W,y1-y0);bx.restore();
+   band(bx,i);bx.strokeStyle=`rgba(${r},${g},${bb},.55)`;bx.lineWidth=1;bx.stroke();
+   bx.beginPath();bx.moveTo(W/2-a+8,y0+.5);bx.lineTo(W/2+a-8,y0+.5);bx.strokeStyle='rgba(255,255,255,.45)';bx.stroke();}
+  // particles with soft trails
+  px.setTransform(dpr,0,0,dpr,0,0);px.globalCompositeOperation='destination-out';px.fillStyle='rgba(0,0,0,.28)';px.fillRect(0,0,W,H);
+  px.globalCompositeOperation='lighter';
+  if(Math.random()<.85)spawn();if(Math.random()<.45)spawn();
+  const bh=H/4;
+  for(let i=P.length-1;i>=0;i--){const p=P[i];p.y+=p.v*(1+p.y/H*.9);
+   const st=Math.floor(p.y/bh);
+   if(!p.out&&st===p.stage&&p.leave<leaveP[p.stage-1]&&p.y%bh<3)p.out=p.lane<0?-1:1;
+   let x;
+   if(p.out){p.ox=(p.ox??(W/2+p.lane*wAt(p.y)/2*.86))+p.out*(1.2+p.a*.8);x=p.ox;p.a-=.035}
+   else x=W/2+p.lane*(wAt(p.y)/2-6)*.92+Math.sin(t*2+p.w)*1.2;
+   if(p.y>H+4||p.a<=0){P.splice(i,1);continue}
+   const ci=Math.min(3,Math.max(0,st)),[r,g,b]=COL[ci],rad=p.s*(ci==3&&!p.out?1.35:1);
+   px.fillStyle=`rgba(${r},${g},${b},${.55*p.a})`;px.beginPath();px.arc(x,p.y,rad*2.4,0,7);px.fill();
+   px.fillStyle=`rgba(255,255,255,${.9*p.a})`;px.beginPath();px.arc(x,p.y,rad*.8,0,7);px.fill();}
+  // exit glow under the funnel
+  const ex=px.createRadialGradient(W/2,H-2,0,W/2,H-2,26+Math.sin(t*3)*4);ex.addColorStop(0,'rgba(200,255,61,.5)');ex.addColorStop(1,'rgba(200,255,61,0)');px.fillStyle=ex;px.fillRect(W/2-34,H-36,68,36);
+  px.globalCompositeOperation='source-over';
+ })(performance.now());
+})();
+</script>
+<script>
+(()=>{const rows=[...document.querySelectorAll('#lab .ctaIn')];if(!rows.length)return;let x=[0,0],last=scrollY,vel=0;
+ (function f(){const d=scrollY-last;last=scrollY;vel+=(d-vel)*.1;
+  rows.forEach((r,i)=>{const dir=+r.dataset.dir,w=r.scrollWidth/2;x[i]+=dir*(0.6+Math.abs(vel)*.35);if(x[i]<-w)x[i]+=w;if(x[i]>0)x[i]-=w;r.style.transform=`translateX(${x[i]}px)`});
+  requestAnimationFrame(f)})();})();
+</script>
 </body>
 </html>
